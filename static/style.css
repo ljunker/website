@@ -327,7 +327,7 @@ header::before {
 	display: flex;
 	align-items: center;
 	flex-wrap: nowrap;
-	gap: 2px;
+	gap: 0;
 	min-width: 0;
 	overflow-x: auto;
 	scrollbar-width: none;
@@ -341,10 +341,6 @@ header::before {
 	flex: none;
 }
 
-#top-nav .nav-cta-word {
-	text-transform: capitalize;
-}
-
 #top-nav .github-link .nav-icon {
 	margin-right: 0;
 }
@@ -352,7 +348,7 @@ header::before {
 #top-nav a, #top-nav a:visited {
 	display: inline-flex;
 	align-items: center;
-	padding: 6px 9px;
+	padding: 6px 7px;
 	border-radius: 8px;
 	color: var(--muted);
 	font-size: 0.92rem;
@@ -470,12 +466,6 @@ header::before {
 	display: none;
 }
 
-.nav-toggle {
-	position: absolute;
-	opacity: 0;
-	pointer-events: none;
-}
-
 .nav-toggle-button,
 .nav-backdrop {
 	display: none;
@@ -494,23 +484,50 @@ header::before {
 		gap: 12px;
 	}
 
-	.nav-toggle-button {
+	/* ohne JS: Links bleiben als umbrechende Liste unter der Kopfzeile sichtbar */
+	html:not(.js) #nav-shell {
+		flex-wrap: wrap;
+		padding-bottom: 8px;
+	}
+
+	html:not(.js) #top-nav {
+		order: 4;
+		flex: 1 0 100%;
+	}
+
+	html:not(.js) #top-nav > ul {
+		flex-wrap: wrap;
+		overflow: visible;
+	}
+
+	.js .nav-toggle-button {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		order: 0;
-		width: 38px;
-		height: 38px;
+		width: 44px;
+		height: 44px;
+		padding: 0;
 		flex: none;
-		font-size: 1.2rem;
-		line-height: 1;
+		font: inherit;
 		color: var(--text);
+		background: none;
 		border: 1px solid var(--border);
 		border-radius: 10px;
 		cursor: pointer;
 	}
 
-	.nav-toggle:focus-visible ~ .nav-toggle-button {
+	.nav-toggle-button svg {
+		width: 20px;
+		height: 20px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.js .nav-toggle-button:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
@@ -519,7 +536,7 @@ header::before {
 		order: 1;
 	}
 
-	#top-nav {
+	.js #top-nav {
 		position: fixed;
 		top: 0;
 		left: 0;
@@ -532,24 +549,19 @@ header::before {
 		box-shadow: var(--shadow);
 		transform: translateX(-102%);
 		visibility: hidden;
-		transition: transform 0.25s ease, visibility 0s linear 0.25s;
 		z-index: 2;
 		order: 0;
-	}
-
-	#top-nav {
 		min-width: auto;
 	}
 
-	#top-nav > ul {
+	.js #top-nav > ul {
 		flex-direction: column;
 		align-items: stretch;
 		gap: 2px;
 		overflow: visible;
 	}
 
-	#top-nav .nav-cta-prefix,
-	#top-nav .github-text {
+	.js #top-nav .github-text {
 		position: static;
 		width: auto;
 		height: auto;
@@ -558,50 +570,54 @@ header::before {
 		clip: auto;
 	}
 
-	#top-nav .nav-cta-prefix {
-		margin-right: 0.25em;
-	}
-
-	#top-nav .nav-cta-word {
-		text-transform: none;
-	}
-
-	#top-nav .github-link .nav-icon {
+	.js #top-nav .github-link .nav-icon {
 		margin-right: 6px;
 	}
 
-	#top-nav a, #top-nav a:visited {
+	.js #top-nav a, .js #top-nav a:visited {
 		display: flex;
 		padding: 12px 14px;
 		font-size: 1rem;
 	}
 
-	#top-nav a.nav-cta, #top-nav a.nav-cta:visited {
+	.js #top-nav a.nav-cta, .js #top-nav a.nav-cta:visited {
 		padding: 11px 14px;
 		margin: 4px 0;
 		border-radius: 10px;
 	}
 
-	.nav-backdrop {
+	.js .nav-backdrop {
 		display: block;
 		position: fixed;
 		inset: 0;
 		background: rgba(0, 0, 0, 0.45);
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity 0.25s ease;
 		z-index: 1;
 	}
 
-	.nav-toggle:checked ~ #top-nav {
+	.js #nav-shell.is-open #top-nav {
 		transform: translateX(0);
 		visibility: visible;
-		transition: transform 0.25s ease;
 	}
 
-	.nav-toggle:checked ~ .nav-backdrop {
+	.js #nav-shell.is-open .nav-backdrop {
 		opacity: 1;
 		pointer-events: auto;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.js #top-nav {
+			transition: transform 0.25s ease, visibility 0s linear 0.25s;
+		}
+
+		.js #nav-shell.is-open #top-nav {
+			transition: transform 0.25s ease;
+		}
+
+		.js .nav-backdrop {
+			transition: opacity 0.25s ease;
+		}
 	}
 }
 
@@ -610,7 +626,17 @@ header::before {
 	display: flex;
 	align-items: center;
 	gap: 32px;
-	margin-bottom: 40px;
+	margin-bottom: 48px;
+	padding: 40px 44px;
+	background: var(--accent);
+	color: var(--accent-contrast);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+}
+
+.hero ::selection {
+	background: var(--accent-contrast);
+	color: var(--accent);
 }
 
 .hero-text {
@@ -620,18 +646,19 @@ header::before {
 
 .hero h1 {
 	margin-bottom: 0.25em;
+	color: var(--accent-contrast);
 }
 
 .hero-sub {
-	color: var(--accent);
+	color: color-mix(in srgb, var(--accent-contrast) 92%, var(--accent));
 	font-size: 1.15rem;
-	font-weight: 500;
+	font-weight: 600;
 	margin-bottom: 0;
 }
 
 .hero-cta-text {
 	margin: 18px 0 0;
-	color: var(--muted);
+	color: var(--accent-contrast);
 	font-size: 0.98rem;
 }
 
@@ -658,14 +685,39 @@ header::before {
 	outline-offset: 3px;
 }
 
+.hero .cta-button, .hero .cta-button:visited {
+	color: var(--accent);
+	background: var(--accent-contrast);
+	border-color: var(--accent-contrast);
+}
+
+.hero .cta-button:hover {
+	color: var(--accent);
+	filter: brightness(0.96);
+}
+
+.hero .cta-button:focus-visible {
+	outline-color: var(--accent-contrast);
+}
+
+.hero-facts {
+	margin: 14px 0 0;
+	color: color-mix(in srgb, var(--accent-contrast) 92%, var(--accent));
+	font-size: 0.9rem;
+}
+
+.hero-facts span {
+	white-space: nowrap;
+}
+
 .self-portrait {
 	flex: none;
 	width: 148px;
 	height: 148px;
 	border-radius: 50%;
 	object-fit: cover;
-	border: 1px solid var(--border);
-	box-shadow: var(--shadow);
+	border: 3px solid color-mix(in srgb, var(--accent-contrast) 70%, transparent);
+	box-shadow: none;
 }
 
 .intro p {
@@ -673,9 +725,6 @@ header::before {
 }
 
 .card-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 14px;
 	margin-top: 40px;
 }
 
@@ -694,11 +743,6 @@ header::before {
 	border-color: var(--accent);
 	box-shadow: var(--shadow);
 	transform: translateY(-1px);
-}
-
-.link-card--featured, .link-card--featured:visited {
-	border-color: var(--accent);
-	background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
 
 .link-card strong {
@@ -721,20 +765,54 @@ header::before {
 	line-height: 1.5;
 }
 
+.more-links {
+	margin-top: 32px;
+}
+
+.more-links h2 {
+	margin: 0 0 8px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.more-links ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--border);
+}
+
+.more-links li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 16px;
+	row-gap: 2px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.more-links li a {
+	min-width: 7.5rem;
+}
+
+.more-links li span {
+	color: var(--muted);
+	font-size: 0.92rem;
+}
+
 @media (max-width: 650px) {
 	.hero {
+		padding: 26px 29px;
 		flex-direction: column-reverse;
 		align-items: flex-start;
-		gap: 20px;
+		gap: 18px;
 	}
 
 	.self-portrait {
 		width: 112px;
 		height: 112px;
-	}
-
-	.card-grid {
-		grid-template-columns: 1fr;
 	}
 }
 

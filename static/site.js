@@ -30,6 +30,59 @@
         }
     }
 
+    // Mobile-Menue (Schublade): Button, Esc, Backdrop, Fokus
+    var shell = document.getElementById('nav-shell');
+    var menuButton = shell && shell.querySelector('.nav-toggle-button');
+    var menuNav = document.getElementById('top-nav');
+
+    if (shell && menuButton && menuNav) {
+        var desktop = window.matchMedia ? window.matchMedia('(min-width: 721px)') : null;
+
+        var isOpen = function () {
+            return shell.classList.contains('is-open');
+        };
+
+        var setOpen = function (open, restoreFocus) {
+            shell.classList.toggle('is-open', open);
+            menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) {
+                var first = menuNav.querySelector('a');
+                if (first) first.focus();
+            } else if (restoreFocus) {
+                menuButton.focus();
+            }
+        };
+
+        menuButton.addEventListener('click', function () {
+            setOpen(!isOpen(), false);
+        });
+
+        shell.querySelector('.nav-backdrop').addEventListener('click', function () {
+            setOpen(false, false);
+        });
+
+        menuNav.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('a')) setOpen(false, false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && isOpen()) setOpen(false, true);
+        });
+
+        // Fokus verlässt die Schublade → schließen (Button/Brand dahinter sind verdeckt).
+        shell.addEventListener('focusout', function (e) {
+            if (isOpen() && e.relatedTarget && !menuNav.contains(e.relatedTarget)) setOpen(false, false);
+        });
+
+        if (desktop) {
+            var onChange = function () {
+                if (desktop.matches && isOpen()) setOpen(false, false);
+            };
+            if (desktop.addEventListener) desktop.addEventListener('change', onChange);
+            else if (desktop.addListener) desktop.addListener(onChange);
+        }
+    }
+
     // Aktiven Nav-Link markieren. Verglichen werden die aufgeloesten Pfade
     // (inkl. Praefix bei Branch-Previews), ohne Index-Datei und Schlussslash.
     function norm(path) {
