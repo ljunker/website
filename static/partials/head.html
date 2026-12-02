@@ -4,6 +4,7 @@
     <link rel="icon" href="/favicon.ico">
 
     <script>
+    document.documentElement.classList.add('js');
     try {
         var savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -11,5 +12,5 @@
         }
     } catch (err) {}
     </script>
-    <link rel="stylesheet" href="/static/style.css?v=14">
+    <link rel="stylesheet" href="/static/style.css?v=15">
     <script src="/static/site.js" defer></script>
