@@ -36,7 +36,7 @@ help:
 
 .PHONY: build
 build:
-	mkdir -p _site _site/static _site/schedule _site/drei-fragezeichen _site/sammlungen _site/one-piece _site/dn9lfj _site/impressum _site/schrittjagd-support _site/schrittjagd-datenschutz _site/schrittjagd-delete _site/terminanfrage
+	mkdir -p _site _site/static _site/schedule _site/drei-fragezeichen _site/sammlungen _site/one-piece _site/dn9lfj _site/impressum _site/schrittjagd-support _site/schrittjagd-datenschutz _site/schrittjagd-delete _site/pitstop-support _site/pitstop-datenschutz _site/terminanfrage
 	# disable indexing for certain dirs
 	echo -n > _site/static/index.html
 	# copy static files
@@ -58,6 +58,8 @@ build:
 	./make/make-page static/schrittjagd-support.html > _site/schrittjagd-support/index.html
 	./make/make-page static/schrittjagd-datenschutz.html > _site/schrittjagd-datenschutz/index.html
 	./make/make-page static/schrittjagd-delete.html > _site/schrittjagd-delete/index.html
+	./make/make-page static/pitstop-support.html > _site/pitstop-support/index.html
+	./make/make-page static/pitstop-datenschutz.html > _site/pitstop-datenschutz/index.html
 	./make/make-page static/terminanfrage.html > _site/terminanfrage/index.html
 	# make /ping endpoint (nginx handles this for me, but just in case)
 	echo 'pong' > _site/ping
