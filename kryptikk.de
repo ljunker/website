@@ -12,6 +12,16 @@ map $http_user_agent $kryptikk_index {
     default index.html;
 }
 
+# Content-Security-Policy fuer die statischen Seiten. Inline-Skripte (Theme-Umschalter
+# im Head, Seiten-Skripte) brauchen 'unsafe-inline'; externe Quellen sind trotzdem
+# gesperrt. data: fuer die SVG-Icons in style.css. Die proxyten Dienste (Termin-App,
+# Log, Schrittjagd-API, Kalender-Feed) setzen ihre Header selbst: leerer Wert = kein Header.
+map $uri $kryptikk_csp {
+    ~^/(termin-api|termin-admin|log|schrittjagd-api)(/|$) "";
+    /schedule/calendar.ics "";
+    default "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+}
+
 server {
     listen 80;
     listen [::]:80;
@@ -40,6 +50,7 @@ server {
         add_header X-Frame-Options "DENY";
         add_header X-Content-Type-Options nosniff;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy $kryptikk_csp always;
 
     server_name kryptikk.de;
 
@@ -47,6 +58,32 @@ server {
     error_log /var/log/nginx/kryptikk.de-ssl-error.log;
 
     client_max_body_size 100m;
+
+    # Cloudflare-Real-IP wie im Port-80-Block (dort Quelle und Stand), falls
+    # Cloudflare per HTTPS zum Server verbindet. Beide Listen gleich halten.
+    set_real_ip_from 173.245.48.0/20;
+    set_real_ip_from 103.21.244.0/22;
+    set_real_ip_from 103.22.200.0/22;
+    set_real_ip_from 103.31.4.0/22;
+    set_real_ip_from 141.101.64.0/18;
+    set_real_ip_from 108.162.192.0/18;
+    set_real_ip_from 190.93.240.0/20;
+    set_real_ip_from 188.114.96.0/20;
+    set_real_ip_from 197.234.240.0/22;
+    set_real_ip_from 198.41.128.0/17;
+    set_real_ip_from 162.158.0.0/15;
+    set_real_ip_from 104.16.0.0/13;
+    set_real_ip_from 104.24.0.0/14;
+    set_real_ip_from 172.64.0.0/13;
+    set_real_ip_from 131.0.72.0/22;
+    set_real_ip_from 2400:cb00::/32;
+    set_real_ip_from 2606:4700::/32;
+    set_real_ip_from 2803:f800::/32;
+    set_real_ip_from 2405:b500::/32;
+    set_real_ip_from 2405:8100::/32;
+    set_real_ip_from 2a06:98c0::/29;
+    set_real_ip_from 2c0f:f248::/32;
+    real_ip_header CF-Connecting-IP;
 
     error_page 404 /404.html;
 
@@ -188,6 +225,7 @@ server {
         add_header X-Frame-Options "DENY";
         add_header X-Content-Type-Options nosniff;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy $kryptikk_csp always;
         expires -1;
         try_files $uri $uri/index.html $uri/ =404;
     }
@@ -467,6 +505,7 @@ server {
         add_header X-Frame-Options "DENY";
         add_header X-Content-Type-Options nosniff;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy $kryptikk_csp always;
         expires -1;
         try_files $uri $uri/index.html $uri/ =404;
     }
@@ -514,5 +553,6 @@ server {
         add_header X-Frame-Options "DENY";
         add_header X-Content-Type-Options nosniff;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy $kryptikk_csp always;
 
 }
