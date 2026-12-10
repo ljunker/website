@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#
+# Generate the pages as seen by `curl kryptikk.de/fotografie` and
+# `curl kryptikk.de/fotografie/<projekt>`
+#
+# Usage: ./make/make-fotografie-index [<projekt>]
+#
+
+set -eo pipefail
+
+. ./theme || exit
+
+title=fotografie
+[[ -n $1 ]] && title="fotografie/$1"
+
+{
+# create the header
+./make/make-header -p 7 | \
+	./tools/box -hp 4 -T plain | \
+	./tools/rtrim-ansi-aware
+
+echo
+
+# create the content
+mapfile -t CONTENT < <(python3 ./fotografie.py txt "$@")
+for line in "${CONTENT[@]}"; do
+	echo "$COLOR1$line$RST"
+done | ./tools/box -t "$title" -hp 1 -vp 1 -bc "$COLOR4" -tc "$COLOR5" -s '|'
+
+./make/make-legend
+} | ./tools/lpad '  ' | ./tools/rtrim-ansi-aware

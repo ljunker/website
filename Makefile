@@ -80,6 +80,12 @@ build:
 	./make/make-one-piece-index > _site/one-piece/index.txt
 	.venv/bin/python3 ./one_piece_sheet.py --js ONEPIECE > _site/static/one-piece.js
 	./make/make-dn9lfj-index > _site/dn9lfj/index.txt
+	# Fotografie: Seiten aus fotografie/*/projekt.json, curl-Textversionen
+	python3 ./fotografie.py build _site
+	./make/make-fotografie-index > _site/fotografie/index.txt
+	for slug in $$(python3 ./fotografie.py slugs); do \
+		./make/make-fotografie-index "$$slug" > "_site/fotografie/$$slug/index.txt"; \
+	done
 	# Branch-Preview: root-relative Verweise unter BASE_PATH umschreiben
 	@if [[ -n "$(BASE_PATH)" ]]; then ./make/rebase-site "$(BASE_PATH)" _site; fi
 
