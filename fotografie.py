@@ -30,7 +30,8 @@ WIDTHS = (480, 960, 1600)
 QUALITY = {"avif": 50, "webp": 78, "jpg": 82}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
-# Solange die Seite nicht offiziell live ist: nicht indexieren.
+# Ohne Projekte ist die Seite leer und nicht verlinkt: dann nicht indexieren.
+# Wird in cmd_build gesetzt.
 NOINDEX = True
 
 
@@ -227,6 +228,8 @@ def overview_html(ps):
     out = [head("Fotografie", "Fotoprojekte von Lars Junker.")]
     out.append('        <h1 class="title">Fotografie</h1>\n')
     out.append('        <p class="content">Fotoprojekte, meistens mit dem iPhone fotografiert.</p>\n')
+    if not ps:
+        out.append('        <p class="content">Noch keine Projekte, bald gibt es hier die ersten.</p>\n')
     out.append('        <ul class="foto-projects">\n')
     for i, p in enumerate(ps):
         cover = next((b for b in p["bilder"] if b["nr"] == p.get("titelbild")), p["bilder"][0] if p["bilder"] else None)
@@ -293,7 +296,9 @@ def render(src, dst):
 
 
 def cmd_build(site):
+    global NOINDEX
     ps = projects()
+    NOINDEX = not ps
     render(overview_html(ps), os.path.join(site, "fotografie", "index.html"))
     for i, p in enumerate(ps):
         prev = ps[i - 1] if i > 0 else None
@@ -311,6 +316,8 @@ def cmd_txt(slug=None):
     if slug is None:
         print("Fotoprojekte:")
         print()
+        if not ps:
+            print("Noch keine Projekte, bald gibt es hier die ersten.")
         for p in ps:
             print(f"- {p.get('titel', p['slug'])} ({meta_line(p, ', ')})")
             print(f"  https://kryptikk.de/fotografie/{p['slug']}")
