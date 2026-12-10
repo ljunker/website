@@ -189,6 +189,15 @@ server {
         rewrite ^ /dn9lfj/$kryptikk_index last;
     }
 
+    # Fotografie: curl bekommt auch fuer Uebersicht und Projekte die Textversion.
+    location ~ ^/fotografie/?$ {
+        rewrite ^ /fotografie/$kryptikk_index last;
+    }
+
+    location ~ ^/fotografie/(?<foto_projekt>[a-z0-9-]+)/?$ {
+        rewrite ^ /fotografie/$foto_projekt/$kryptikk_index last;
+    }
+
     location = /terminanfrage {
         rewrite ^ /terminanfrage/index.html last;
     }

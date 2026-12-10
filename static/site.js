@@ -98,3 +98,73 @@
         if (norm(a.pathname) === here) a.setAttribute('aria-current', 'page');
     }
 })();
+
+// Fotografie: Lightbox fuer die Galerie (natives <dialog>). Ohne JS oeffnet der
+// Link einfach das grosse JPEG.
+(function () {
+    var gallery = document.querySelector('.foto-gallery');
+    if (!gallery || typeof HTMLDialogElement !== 'function') return;
+    var items = Array.prototype.slice.call(gallery.querySelectorAll('.foto-item'));
+    if (!items.length) return;
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'foto-lightbox';
+    dialog.setAttribute('aria-label', 'Bildansicht');
+    dialog.innerHTML =
+        '<figure><img alt=""><figcaption><span class="foto-caption"></span>' +
+        '<span class="foto-exif"></span></figcaption></figure>' +
+        '<button type="button" class="foto-close" aria-label="Schließen">×</button>' +
+        '<button type="button" class="foto-prev" aria-label="Vorheriges Bild">‹</button>' +
+        '<button type="button" class="foto-next" aria-label="Nächstes Bild">›</button>';
+    document.body.appendChild(dialog);
+
+    var img = dialog.querySelector('img');
+    var caption = dialog.querySelector('.foto-caption');
+    var exif = dialog.querySelector('.foto-exif');
+    var current = 0;
+
+    function show(i) {
+        current = (i + items.length) % items.length;
+        var a = items[current];
+        var thumb = a.querySelector('img');
+        img.src = a.getAttribute('href');
+        img.alt = thumb ? thumb.alt : '';
+        caption.textContent = a.getAttribute('data-caption') || '';
+        exif.textContent = a.getAttribute('data-exif') || '';
+    }
+
+    items.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            show(i);
+            dialog.showModal();
+        });
+    });
+
+    dialog.querySelector('.foto-close').addEventListener('click', function () { dialog.close(); });
+    dialog.querySelector('.foto-prev').addEventListener('click', function () { show(current - 1); });
+    dialog.querySelector('.foto-next').addEventListener('click', function () { show(current + 1); });
+    dialog.addEventListener('click', function (e) {
+        if (e.target === dialog || e.target.tagName === 'FIGURE') dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+        var a = items[current];
+        if (a) a.focus();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (!dialog.open) return;
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    // Wischen auf dem Handy
+    var startX = null;
+    dialog.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    dialog.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+})();
