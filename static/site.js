@@ -36,7 +36,7 @@
     var menuNav = document.getElementById('top-nav');
 
     if (shell && menuButton && menuNav) {
-        var desktop = window.matchMedia ? window.matchMedia('(min-width: 721px)') : null;
+        var desktop = window.matchMedia ? window.matchMedia('(min-width: 1001px)') : null;
 
         var isOpen = function () {
             return shell.classList.contains('is-open');

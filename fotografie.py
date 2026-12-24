@@ -179,7 +179,7 @@ def head(title, description):
     <link rel="stylesheet" href="/static/fotografie.css?v=1">
     <meta name="description" content="{E(description)}"/>{robots}
 </head>
-<body>
+<body class="rosa">
 <div id="container">
     <header>
         <!-- include:nav -->
@@ -245,12 +245,12 @@ def overview_html(ps):
 def project_html(p, prev, nxt):
     slug = p["slug"]
     out = [head(p.get("titel", slug), p.get("text", "")[:150] or f"Fotoprojekt {p.get('titel', slug)}")]
-    out.append(f'        <p class="foto-back"><a href="/fotografie/">← Fotografie</a></p>\n')
     out.append(f'        <h1 class="title">{E(p.get("titel", slug))}</h1>\n')
+    out.append(f'        <p class="foto-back"><a href="/fotografie/">← Fotografie</a></p>\n')
     out.append(f'        <p class="foto-project-meta">{E(meta_line(p))}</p>\n')
     for para in [x for x in p.get("text", "").split("\n\n") if x.strip()]:
         out.append(f'        <p class="content">{E(para.strip())}</p>\n')
-    out.append('        <div class="foto-gallery foto-wide">\n')
+    out.append('        <div class="foto-gallery">\n')
     for i, b in enumerate(p["bilder"]):
         big = widths_for(b)[-1]
         caption = b.get("titel", "")
