@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>remoty: Die Hilton-Remote. Endlich remote.</title>
+<meta name="description" content="Drehknopf am Mikrofonschaft, Empfänger an der Anlage. remoty ersetzt die verkabelte Music Remote deiner Hilton-Anlage durch Funk.">
+<meta name="theme-color" content="#f7a9bd">
+<meta property="og:title" content="remoty: Die Hilton-Remote. Endlich remote.">
+<meta property="og:description" content="Drehknopf am Mikrofonschaft, Empfänger an der Anlage, dazwischen Funk.">
+<meta property="og:image" content="https://kryptikk.de/projekte/remoty/web/vorschau.jpg">
+<link rel="icon" href="web/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/stil.css">
+<script type="importmap">{"imports":{"three":"./web/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="web/vendor/three.module.min.js">
+<link rel="modulepreload" href="web/vendor/three.core.min.js">
+<script type="module" src="web/szenen.js"></script>
+</head>
+<body>
+<a class="sprung" href="#technik">Zu den technischen Daten</a>
+
+<header>
+  <a class="marke" href="#start">remoty</a>
+  <nav aria-label="Seite">
+    <a href="#probieren">Ausprobieren</a>
+    <a href="#technik">Technik</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<canvas id="buehne" aria-hidden="true"></canvas>
+<div id="marken" aria-hidden="true"></div>
+
+<main>
+  <section class="szene rosa held" id="start" data-szene="held">
+    <div class="halt">
+      <h1>Die Hilton-Remote. Endlich remote.</h1>
+      <div class="text">
+        <p>remoty ersetzt die verkabelte Music Remote deiner Hilton-Anlage: ein Drehknopf am Mikrofonschaft, ein kleiner Empfänger an der Anlage, dazwischen nur Funk.</p>
+        <p class="wege"><a class="knopf" href="#kontakt">Schreib mir</a> <a href="#probieren">Erst mal dran drehen</a></p>
+      </div>
+      <img class="ersatz" src="web/vorschau.jpg" alt="Sender mit Drehknopf und Empfänger von remoty" width="1200" height="630" loading="lazy">
+    </div>
+  </section>
+
+  <section class="szene rosa rechts" data-szene="mikro">
+    <div class="halt"><div class="text">
+      <h2>Der Knopf sitzt da, wo der Daumen liegt.</h2>
+      <p>Der Sender liegt längs auf dem Schaft, der Knopf zeigt zum Mikrofonkopf. Eine Rille im Boden zentriert ihn auf Griffen von 28 bis 40 mm, zwei schmale Kabelbinder halten ihn fest.</p>
+      <p>Mikrofon und XLR-Kabel bleiben, wie sie sind.</p>
+    </div></div>
+  </section>
+
+  <section class="szene dunkel" data-szene="raste">
+    <div class="halt"><div class="text">
+      <h2>Zwei Prozent pro Raste</h2>
+      <p>Zweieinhalb Umdrehungen führen von ganz leise bis voll auf. Du spürst jede Raste, ohne hinzusehen.</p>
+      <p>Drückst du auf den Knopf, geht die Musik aufs Minimum. Beim nächsten Druck ist sie wieder so laut wie vorher.</p>
+    </div></div>
+  </section>
+
+  <section class="szene weiss rechts lang" data-szene="sender">
+    <div class="halt"><div class="text">
+      <h2>So schmal, weil alles in einer Reihe liegt</h2>
+      <p>USB-C, Funkmodul, Akku und Drehgeber sitzen hintereinander auf einer 1 mm dünnen Platine. Das Gehäuse ist 23,5 mm breit und ohne Knopf 14 mm hoch.</p>
+      <p>Drei Sekunden nach der letzten Drehung schläft der Sender ein. Beim nächsten Dreh wacht er auf.</p>
+    </div></div>
+  </section>
+
+  <section class="szene gelb" data-szene="funk">
+    <div class="halt"><div class="text">
+      <h2>Der Empfänger bestätigt jede Änderung</h2>
+      <p>Bleibt die Antwort aus, sendet der Knopf bis zu acht Mal nach. Übertragen wird immer die ganze Lautstärke, nie nur „lauter“ oder „leiser“.</p>
+      <p>Nach dem Einschalten fragt der Sender zuerst, wie laut es gerade ist. So springt die Musik nicht.</p>
+    </div></div>
+  </section>
+
+  <section class="szene rosa rechts lang" data-szene="empfaenger">
+    <div class="halt"><div class="text">
+      <h2>Deine Anlage hält ihn für ein Poti</h2>
+      <p>Acht Halbleiterrelais schalten acht Widerstandsstufen und bilden 0 bis 20 kΩ nach, den Bereich der Original-Fernbedienung. Dabei klickt nichts, und die Funkelektronik ist galvanisch von der Anlage getrennt.</p>
+      <p>Fällt der Strom aus, öffnen alle Relais. Dann wird die Musik leise, nicht laut.</p>
+    </div></div>
+  </section>
+
+  <section class="szene weiss probe" id="probieren" data-szene="probe">
+    <div class="halt">
+      <div class="text">
+        <h2>Dreh mal</h2>
+        <p>Zieh am Knopf im Bild<span class="tasten"> oder nimm die Pfeiltasten</span>. Ein Druck darauf schaltet aufs Minimum und zurück.</p>
+      </div>
+      <div class="anzeige">
+        <output id="prozent">50 %</output>
+        <p><span id="ohm">10,0 kΩ</span> am Eingang der Anlage. Rosa leuchten die Relais, die gerade durchschalten. Am echten Gerät siehst und hörst du davon nichts.</p>
+        <button class="knopf" id="musik" type="button" aria-pressed="false">Musik einschalten</button>
+      </div>
+      <div id="dreher" role="slider" tabindex="0" aria-label="Musiklautstärke" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 Prozent"></div>
+    </div>
+  </section>
+
+  <section class="seite dunkel" id="technik">
+    <h2>Technische Daten</h2>
+    <div class="tafeln">
+      <table>
+        <caption>Sender am Mikrofon</caption>
+        <tr><th scope="row">Maße</th><td>84 × 23,5 × 14 mm, mit Knopf 27 mm hoch</td></tr>
+        <tr><th scope="row">Griffdurchmesser</th><td>ca. 28 bis 40 mm</td></tr>
+        <tr><th scope="row">Knopf</th><td>22 mm, rastend, 24 Rasten pro Umdrehung, mit Taster</td></tr>
+        <tr><th scope="row">Akku</th><td>LiPo, ca. 250 mAh, lädt über USB-C</td></tr>
+        <tr><th scope="row">Schalter</th><td>Ein/Aus an der Stirnseite</td></tr>
+        <tr><th scope="row">Funk</th><td>2,4 GHz, ESP-NOW mit Bestätigung</td></tr>
+      </table>
+      <table>
+        <caption>Empfänger an der Anlage</caption>
+        <tr><th scope="row">Maße</th><td>83 × 85 × 21 mm</td></tr>
+        <tr><th scope="row">Ausgang</th><td>0 bis ca. 20 kΩ in 256 Stufen, potenzialfrei</td></tr>
+        <tr><th scope="row">Anschluss</th><td>Kabel mit 3,5-mm-Klinke</td></tr>
+        <tr><th scope="row">Strom</th><td>USB-C, 5 V</td></tr>
+        <tr><th scope="row">Ohne Strom</th><td>ca. 20 kΩ, also leise</td></tr>
+        <tr><th scope="row">Gedächtnis</th><td>behält die letzte Lautstärke auch ohne Strom</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="seite rosa fragen">
+    <h2>Häufige Fragen</h2>
+    <dl>
+      <div><dt>Passt remoty an meine Anlage?</dt><dd>Ja, wenn es eine Hilton ist. remoty kommt an die Buchse, in der sonst die verkabelte Music Remote steckt. Bei anderen Marken geht es, wenn die Fernbedienung ein 2-poliges, lineares 20-kΩ-Poti ist.</dd></div>
+      <div><dt>Wird die Musik ganz stumm?</dt><dd>Nicht unbedingt. Bei der MA-150 zum Beispiel wird sie laut Handbuch nur sehr leise, auch mit der Original-Fernbedienung. Ganz aus geht am MUSIC-Regler der Anlage.</dd></div>
+      <div><dt>Ändert sich meine Stimme?</dt><dd>Nein. remoty hängt nur am Eingang für die Musiklautstärke. Das Mikrofonsignal läuft weiter über dein XLR-Kabel.</dd></div>
+      <div><dt>Und bei zwei Anlagen im selben Saal?</dt><dd>Jedes Paar bekommt eine eigene Kennung. Dein Knopf regelt dann nur deine Anlage.</dd></div>
+    </dl>
+  </section>
+
+  <section class="szene gelb ende" id="kontakt" data-szene="ende">
+    <div class="halt"><div class="text">
+      <h2>Fragen zu remoty?</h2>
+      <p>Schreib mir, welche Hilton-Anlage du hast und was du wissen willst. Das Gehäuse kommt aus dem 3D-Drucker, die Farbe ist also frei wählbar.</p>
+      <fieldset>
+        <legend>Zum Beispiel: <span id="farbname">Nachtschwarz mit gelbem Knopf</span></legend>
+        <div id="farben"></div>
+      </fieldset>
+      <p class="wege"><a class="knopf" id="mail" href="mailto:remoty@kryptikk.de?subject=Frage%20zu%20remoty">E-Mail schreiben</a></p>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <p>remoty ist ein unabhängiges Projekt. Der Name Hilton gehört Hilton Audio Products und ist hier nur genannt, damit klar ist, wozu remoty passt.</p>
+  <p><a href="/projekte/">Projekte von Lars Junker</a> · <a href="/impressum">Impressum</a></p>
+</footer>
+</body>
+</html>

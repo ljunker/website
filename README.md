@@ -54,6 +54,28 @@ CALENDAR=empty make serve     # leerer Feed ("Keine Termine ...")
 CALENDAR=error make serve     # HTTP 500 (Fehlerkarte mit Abo-Link)
 ```
 
+Design
+------
+
+Farbflächen, Schriften und Dunkelmodus stehen als Tokens oben in
+`static/style.css`. Die Farbe des Seitentitels wählt die Klasse am `<body>`
+(`mint`, `gelb`, `rosa`, `blau`, `orange`), `lang` verkleinert lange Titel.
+Inline-Styles (`style="…"`) verbietet die Content-Security-Policy.
+
+Projekte
+--------
+
+`static/projekte.html` ist die Übersicht `/projekte/`. Eigenständige
+Projektseiten liegen in `static/projekte/<name>/` und werden unverändert nach
+`/projekte/<name>/` kopiert. Neues Projekt: Ordner anlegen, in
+`static/projekte.html` einen `<a class="feld">`-Block kopieren, das Bild mit
+transparentem Hintergrund nach `static/images/projekte/` legen und in
+`static/style.css` eine `--groesse` für den Namen setzen.
+
+Fremde Bestandteile: [three.js](https://threejs.org) (MIT,
+`static/projekte/remoty/web/vendor/three-LICENSE.txt`), Schriften Anybody und
+Instrument Sans (SIL Open Font License, `static/fonts/`).
+
 Terminanfragen
 --------------
 
